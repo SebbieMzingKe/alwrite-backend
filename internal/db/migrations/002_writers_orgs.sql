@@ -6,6 +6,14 @@ CREATE TABLE writers (
     joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 ) 
 
+CREATE TABLE organizations (
+    user_id   UUID PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
+    bio       TEXT,
+    website   TEXT,
+    country   TEXT,
+    joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE TYPE category_enum AS ENUM (
     'sports',
     'politics',
