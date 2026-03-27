@@ -5,7 +5,7 @@ CREATE TABLE subscription_plans (
     discount NUMERIC(5, 2) NOT NULL DEFAULT 30,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-) 
+); 
 
 CREATE TABLE subscription_perks (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

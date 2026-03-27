@@ -2,7 +2,7 @@ CREATE TABLE organization_jobs (
     job_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     organization_id UUID NOT NULL REFERENCES organizations(user_id) ON DELETE CASCADE,
     title TEXT NOT NULL,
-    category TEXT NOT NULL CHECK (category_id),
+    category TEXT NOT NULL CHECK (category IN ('internship','job','contract','freelance')),
     category_id UUID REFERENCES categories(category_id),
     duration TEXT,
     min_articles INT NOT NULL DEFAULT 10,
@@ -11,7 +11,7 @@ CREATE TABLE organization_jobs (
     is_open BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-) 
+); 
 
 CREATE TABLE organization_job_requirements (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

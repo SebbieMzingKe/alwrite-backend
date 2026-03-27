@@ -21,7 +21,7 @@ CREATE TABLE articles (
     plagiarism_score NUMERIC(4, 3),
     created_at TIMESTAMP NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMP NOT NULL DEFAULT NOW()
-) 
+); 
 
 CREATE INDEX idx_articles_slug ON articles(slug);
 CREATE INDEX idx_articles_user ON articles(user_id);

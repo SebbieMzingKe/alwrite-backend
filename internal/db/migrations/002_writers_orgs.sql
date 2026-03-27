@@ -4,7 +4,7 @@ CREATE TABLE writers (
     country TEXT,
     city TEXT,
     joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-) 
+); 
 
 CREATE TABLE organizations (
     user_id   UUID PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,

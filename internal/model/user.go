@@ -6,6 +6,7 @@ type User struct {
 	UserID     string    `json:"user_id"`
 	Name       string    `json:"name"`
 	Email      string    `json:"email"`
+	// PasswordHash string `json:"-"`
 	ProfileURL *string   `json:"profile_url,omitempty"`
 	Role       string    `json:"role"`
 	Locale     string    `json:"locale"`

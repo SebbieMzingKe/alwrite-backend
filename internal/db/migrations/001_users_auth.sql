@@ -1,5 +1,5 @@
-CREATE EXTENSION IF NOT EXISTS "pgcrypto"
-CREATE EXTENSION IF NOT EXISTS "unaccent"
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+CREATE EXTENSION IF NOT EXISTS "unaccent";
 
 CREATE TABLE users (
     user_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -12,7 +12,7 @@ CREATE TABLE users (
     is_verified BOOLEAN NOT NULL DEFAULT FALSE,
     created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
-)
+);
 
 CREATE TABLE sessions (
     session_id  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -25,6 +25,7 @@ CREATE TABLE sessions (
     revoked_at  TIMESTAMPTZ,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
 CREATE INDEX idx_sessions_token ON sessions(token_hash) WHERE revoked_at IS NULL;
 CREATE INDEX idx_sessions_user  ON sessions(user_id);
 
