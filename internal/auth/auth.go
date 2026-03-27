@@ -78,6 +78,7 @@ func NewGoogleOIDC(clientID, clientSecret, redirectURL string) *GoogleOIDC {
 		ClientID:     clientID,
 		ClientSecret: clientSecret,
 		RedirectURL:  redirectURL,
+		Scopes:       []string{"openid", "email", "profile"},
 		Endpoint:     google.Endpoint,
 	}
 

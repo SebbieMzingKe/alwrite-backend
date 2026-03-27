@@ -56,7 +56,7 @@ func (h *AuthHandler) ForgotPassword(w http.ResponseWriter, r *http.Request) {
 
 func (h *AuthHandler) ResetPassword(w http.ResponseWriter, r *http.Request) {
 	var req struct {
-		Code        string `json:"email"`
+		Code        string `json:"code"`
 		NewPassword string `json:"new_password"`
 	}
 

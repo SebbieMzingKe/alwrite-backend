@@ -38,7 +38,7 @@ func (r *UserRepo) FindByEmail(ctx context.Context, email string) (*model.User, 
 	var hashPw string
 
 	err := r.pool.QueryRow(ctx, `
-		SELECT user_id, name, email, COALESCE(hash_password,''), profile_url,
+		SELECT user_id, name, email, COALESCE(hash_password,''), COALESCE(profile_url,''),
 		role, locale, is_verified, created_at, updated_at
 		FROM users WHERE email=$1`, email).Scan(
 		&u.UserID, &u.Name, &u.Email, &hashPw, &u.ProfileURL,

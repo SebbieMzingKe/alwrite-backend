@@ -75,8 +75,8 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	middleware.WriteJSON(w, http.StatusOK, map[string]any{
-		"token":    token,
-		"user": user,
+		"token": token,
+		"user":  user,
 	})
 }
 
@@ -94,6 +94,11 @@ func sessionCookie(token string, cfg *config.Config) *http.Cookie {
 }
 
 func detectClientType(r *http.Request) string {
+
+	if r.Header.Get("X-Client-Type") == "mobile" {
+		return "mobile"
+	}
+
 	if r.Header.Get("Authorization") != "" {
 		return "mobile"
 	}
@@ -114,7 +119,7 @@ func clientIP(r *http.Request) string {
 func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	tokenHash := middleware.TokenHashFrom(r.Context())
 	_ = h.svc.Logout(r.Context(), tokenHash)
-	http.SetCookie(w, &http.Cookie{Name: "alwrite_session", MaxAge:  -1, Path: "/"})
+	http.SetCookie(w, &http.Cookie{Name: "alwrite_session", MaxAge: -1, Path: "/"})
 	middleware.WriteJSON(w, http.StatusOK, map[string]string{"message": "logged out"})
 }
 
